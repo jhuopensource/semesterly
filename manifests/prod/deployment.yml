@@ -7,7 +7,7 @@ spec:
   selector:
     matchLabels:
       app: semesterly
-  replicas: 3
+  replicas: 1
   strategy:
     rollingUpdate:
       maxSurge: 1
@@ -37,10 +37,10 @@ spec:
         resources:
           requests:
             cpu: 100m
-            memory: 250M
+            memory: 192Mi
           limits:
             cpu: 250m
-            memory: 500M
+            memory: 256Mi
       - name: pgbouncer
         image: uisacr.azurecr.io/pgbouncer:latest
         ports:
@@ -52,9 +52,10 @@ spec:
         resources:
           requests:
             cpu: 500m
+            memory: 32Mi
           limits:
             cpu: 2048m
-            memory: 4096M
+            memory: 128Mi
         env:
             - name: DB_HOST
               valueFrom:
