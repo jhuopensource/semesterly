@@ -17,9 +17,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v2
+      - uses: psf/black@stable
         with:
-          python-version: "3.12"
-      - run: pip install black==22.3.0
-      - run: black --check --verbose .
+          options: "--check --verbose"
+          version: 22.3.0
