@@ -34,9 +34,6 @@ RUN yarn config set registry https://registry.npmjs.org/ \
  && yarn config set network-timeout 600000 -g \
  && (yarn install --non-interactive || (sleep 5 && yarn install --non-interactive))
 
-# If you intentionally add sass during build (kept as-is)
-RUN yarn add sass --force
-
 # Build frontend assets
 RUN yarn build
 
